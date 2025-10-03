@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5433/appdb
-    username: ${DB_USER}
-    password: ${DB_PASS}
+    username: robert
+    password: secret123
 
   jpa:
     hibernate:
