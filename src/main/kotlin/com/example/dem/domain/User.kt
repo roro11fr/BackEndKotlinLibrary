@@ -1,6 +1,8 @@
 package com.example.dem.domain
-
 import jakarta.persistence.*
+
+
+enum class Role {USER, ADMIN}
 
 @Entity
 @Table(name = "users")
@@ -12,7 +14,11 @@ class User(
     var email: String,
 
     @Column(name = "password_hash", nullable = false, length = 60)
-    var passwordHash: String
+    var passwordHash: String,
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    var role: Role = Role.USER
 ) {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
