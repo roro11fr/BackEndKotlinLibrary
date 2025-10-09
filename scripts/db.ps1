@@ -18,7 +18,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$composeFile = "docker-compose.postgres.yml"
+$composeFile = "docker-compose.yml"
 $pgContainer = "demo_postgres"
 $pgadminContainer = "demo_pgadmin"
 

@@ -2,6 +2,7 @@ package com.example.dem.service
 
 import com.example.dem.controller.UserCreateReq
 import com.example.dem.controller.UserResp
+import com.example.dem.domain.Role
 import com.example.dem.domain.User
 import com.example.dem.repo.UserRepository
 import org.springframework.data.domain.Page
@@ -20,7 +21,7 @@ class UserService(
     @Transactional
     fun create(req: UserCreateReq): UserResp {
         val hash = passwordEncoder.encode(req.password)
-        val saved = repo.save(User(req.username, req.email, hash))
+        val saved = repo.save(User(req.username, req.email, hash, role = Role.USER))
         return UserResp(saved.id!!, saved.username, saved.email)
     }
 
